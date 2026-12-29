@@ -1,6 +1,9 @@
 import glob,html,os,json
 from PIL import Image,ImageOps
 from icons import BIG,SM,TAP
+from prueba import L as FICTICIOS,mock
+PRUEBA=os.environ.get('PRUEBA'); SALIDA=os.environ.get('SALIDA','docs')
+os.makedirs(SALIDA,exist_ok=True)
 # Las fotos ya vienen procesadas en docs/img. Los originales (carpeta originales/) solo hacen falta para regenerarlas
 def src(h): return glob.glob('originales/*'+h+'*')[0]
 def out(h,name,widths,box=None,q=78):
@@ -51,11 +54,11 @@ def was(t,cls=''):
     m=quote(t['wamsg']); return f'<ul class="{cls}">'+''.join(f'<li><a href="https://wa.me/{n}?text={m}" target="_blank" rel="noopener">{d}</a></li>' for n,d in NUM)+'</ul>'
 def wab(t,cls): return f'<details class="wa {cls}"><summary>{t["wa"]}</summary>{was(t)}</details>'
 def img(n,ws,alt,sizes,w,h,x='loading="lazy"'): return f'<img src="img/{n}-{ws[0]}.webp" srcset="'+', '.join(f'img/{n}-{i}.webp {i}w' for i in ws)+f'" sizes="{sizes}" width="{w}" height="{h}" alt="{html.escape(alt)}" {x}>'
-# Recorridos que se ven en la portada; el resto vive en recorridos.html
+# Recorridos que se ven en la portada; el resto sale en la hoja inferior
 PORTADA=('moseua','canada')
 TY=dict(Airbnb='llave',Hotel='cama',Cabañas='cabana',Departamento='edificio')
 X={'es':dict(up='Volver arriba',h1='<b>Hacemos que tu negocio se antoje.</b> Con foto, video, recorridos 360°, sitios web y apps.',see='Ver recorridos',names='Clientes',
-work='<b>Entra a nuestro trabajo.</b> Recorridos 360° que hicimos para nuestros clientes.',allt=f'Ver los {len(TOURS)} recorridos',alld='Ver todos los proyectos',home='Inicio',lt='<b>Recorridos 360°.</b> Entra a los espacios de nuestros clientes.',ld='<b>Productos digitales.</b> Plataformas y apps diseñadas por nuestro equipo.',
+work='<b>Entra a nuestro trabajo.</b> Recorridos 360° que hicimos para nuestros clientes.',ver='Ver {n} {q} más',q={'mas-recorridos':'recorridos','mas-productos':'proyectos'},cerrar='Cerrar',ej='Ejemplo',lt='<b>Más recorridos 360°</b>',ld='<b>Más productos digitales</b>',
 serv='<b>Todo tu contenido, un solo equipo.</b> Del guion a la publicación y del sitio web a los anuncios.',
 cards=[('Recorridos 360°','Matterport y tours personalizados, Google Street View, etiquetas interactivas y captura HDR.'),('Foto y video','Fotografía lifestyle y arquitectónica, dron, reels y campañas con guion y talento, producción 4K y corrección de color.'),('Redes y anuncios','Planeación mensual, redacción y publicación. Google Ads y Facebook Ads.'),('Web y apps','Landing pages, sitios web, sistemas personalizados y aplicaciones móviles.'),('Automatización con AI','Automatizamos procesos de tu negocio con inteligencia artificial.')],
 go='Ver proyecto',back='Productos digitales',nx='Siguiente proyecto',flow=['Mensaje nuevo','Respuesta automática','Cita agendada'],drone='Dron',vid='Video promocional de Stay Social',play='Ver video con sonido',pause='Pausar vista previa',resume='Reanudar vista previa',
@@ -64,7 +67,7 @@ digi=[('Sequire','Plataforma para empresas que cotizan en bolsa','Ayuda a saber 
 ('EverBetterMe','App de salud preventiva','Ayuda a las personas mayores a cuidar su salud por su cuenta. Reúne sus datos clínicos, hábitos, metas y planes de cuidado en un solo lugar, y pueden responder con la voz en vez de escribir.',None,'Toca la pantalla para seguir el llenado por voz.')],
 about='Somos de Mexicali y nos especializamos en hoteles e inmobiliarias'),
 'en':dict(up='Back to top',h1='<b>We make your business hard to scroll past.</b> With photo, video, 360° tours, websites and apps.',see='See tours',names='Clients',
-work='<b>Step inside our work.</b> 360° tours we made for our clients.',allt=f'See all {len(TOURS)} tours',alld='See all projects',home='Home',lt='<b>360° tours.</b> Step into our clients’ spaces.',ld='<b>Digital products.</b> Platforms and apps designed by our team.',
+work='<b>Step inside our work.</b> 360° tours we made for our clients.',ver='See {n} more {q}',q={'mas-recorridos':'tours','mas-productos':'projects'},cerrar='Close',ej='Example',lt='<b>More 360° tours</b>',ld='<b>More digital products</b>',
 serv='<b>All your content, one team.</b> From script to publishing, and from website to ads.',
 cards=[('360° tours','Matterport and custom tours, Google Street View, interactive labels and HDR capture.'),('Photo and video','Lifestyle and architectural photography, drone, reels and campaigns with scripts and talent, 4K production and color grading.'),('Social and ads','Monthly planning, copywriting and publishing. Google Ads and Facebook Ads.'),('Web and apps','Landing pages, websites, custom systems and mobile apps.'),('AI automation','We automate your business processes with artificial intelligence.')],
 go='View project',back='Digital products',nx='Next project',flow=['New message','Automatic reply','Visit booked'],drone='Drone',vid='Stay Social promotional video',play='Watch with sound',pause='Pause preview',resume='Resume preview',
@@ -90,16 +93,21 @@ def page(l):
     sf='' if l=='es' else '-en'; (a1,a2)=x['digi']
     def dc(c,q,vis): return f'<li class="d-{c}"><h3><a href="{q[0].lower()}{sf}.html">{q[0]}</a></h3><strong>{q[1]}</strong><p>{q[2]}</p><span class="go" aria-hidden="true">{x["go"]}{AR}</span>{vis}</li>'
     digi=dc('plataforma',a1,dm('know',a1[4]))+dc('app',a2,dm('voz',a2[4]))
-    def mas(p,n): return f'<a class="btn ln mas" href="{p}{sf}.html" target="_blank" rel="noopener">{n}{AR}<span class="vh">, {t["newtab"]}</span></a>'
-    page.partes=dict(recorridos=f'<ul class="tours todos">{tl(TOURS,"(min-width:900px) 680px, 116vw")}</ul>',productos=f'<ul class="duo">{digi}</ul>')
+    def hoja(id,tit,n,items):
+        if not n: return ''
+        return f'''<button type="button" class="btn ln mas" data-hoja="{id}" aria-haspopup="dialog">{x["ver"].format(n=n,q=x["q"][id])}{AR}</button><dialog class="hoja" id="{id}" aria-labelledby="{id}-t"><div class="aire"></div><div class="panel"><div class="tapa"><i></i><h2 id="{id}-t">{tit}</h2><button type="button" class="cerrar" aria-label="{x["cerrar"]}"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.700"/></svg></button></div>{items}</div></dialog>'''
+    resto=[q for q in TOURS if q[0] not in PORTADA]
+    ht=hoja('mas-recorridos',x['lt'],len(resto),f'<ul class="tours todos">{tl(resto,"(min-width:900px) 680px, 116vw")}</ul>')
+    fic=''.join(f'<li>{mock(m,n)}<h3>{en if l=="en" else es}</h3><p>{ge if l=="en" else g}</p><span>{x["ej"]}</span></li>' for n,(m,es,en,g,ge) in enumerate(FICTICIOS)) if PRUEBA else ''
+    hd=hoja('mas-productos',x['ld'],len(FICTICIOS) if PRUEBA else 0,f'<ul class="otros">{fic}</ul>')
     return f"""<!DOCTYPE html>
 <html lang="{l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{t["title"]}</title><meta name="description" content="{t["desc"]}"><meta name="theme-color" content="#ffffff"><meta property="og:title" content="{t["title"]}"><meta property="og:description" content="{t["desc"]}"><meta property="og:image" content="img/recamara-1400.webp">
 <link rel="preload" href="fonts/hanken.woff2" as="font" type="font/woff2" crossorigin><link rel="expect" href="#fin" blocking="render"><style>{css}</style><script>{open("trans.js").read()}</script></head><body>
 <a class="skip" href="#main">{t["skip"]}</a>
 <header><div class="f"><a class="logo" href="#top"><img src="img/logo-negro.webp" width="520" height="{LH}" alt="Stay Social"></a><nav>{"".join(f'<a href="#{i}">{n}</a>' for i,n in t["nav"][:4])}</nav><a class="lang" href="{t["ohref"]}" lang="{t["ol"]}" hreflang="{t["ol"]}">{t["other"]}</a><a class="btn ln top" href="#contacto">{t["nav"][4][1]}</a></div></header>
 <main id="main"><section class="hero" id="top"><canvas id="orb" aria-hidden="true"></canvas><div class="f"><h1>{x["h1"]}</h1><div class="acts">{wab(t,"dark")}<a class="btn ln" href="#trabajo">{x["see"]}</a></div></div></section>
-<section class="work" id="trabajo"><div class="f"><div class="sh">{BIG["trabajo"]}<h2>{x["work"]}</h2></div><ul class="tours">{tl([q for q in TOURS if q[0] in PORTADA],"(min-width:900px) 680px, 116vw")}</ul>{mas("recorridos",x["allt"])}</div></section>
-<section class="digital" id="digital"><div class="f"><div class="sh">{BIG["digital"]}<h2>{x["dig"]}</h2></div><ul class="duo">{digi}</ul>{mas("productos",x["alld"])}</div></section>
+<section class="work" id="trabajo"><div class="f"><div class="sh">{BIG["trabajo"]}<h2>{x["work"]}</h2></div><ul class="tours">{tl([q for q in TOURS if q[0] in PORTADA],"(min-width:900px) 680px, 116vw")}</ul>{ht}</div></section>
+<section class="digital" id="digital"><div class="f"><div class="sh">{BIG["digital"]}<h2>{x["dig"]}</h2></div><ul class="duo">{digi}</ul>{hd}</div></section>
 <section class="serv" id="servicios"><div class="f"><h2>{x["serv"]}</h2><ul class="cards">{cards}</ul></div></section>
 <section class="about" id="nosotros"><div class="f"><h2>{x["about"]}</h2><p>{t["aboutp"]}</p><div class="promo"><video src="video/promo.mp4" poster="video/promo-poster.webp" width="1280" height="720" muted loop playsinline preload="metadata" aria-label="{x["vid"]}"></video><div class="ctl"><button type="button" class="play"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 2.500v11l9-5.500z" fill="currentColor"/></svg>{x["play"]}</button><button type="button" class="pause" aria-label="{x["pause"]}" data-on="{x["pause"]}" data-off="{x["resume"]}"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path class="p1" d="M4 3h3v10H4zM9 3h3v10H9z" fill="currentColor"/><path class="p2" d="M4 2.500v11l9-5.500z" fill="currentColor"/></svg></button></div></div></div></section>
 <section class="contact" id="contacto"><div class="f"><h2>{t["con"]}</h2><div class="ways"><div><h3>{t["waT"]}</h3>{was(t)}</div><div><h3>{t["mail"]}</h3><a href="mailto:info@staysocial.com.mx">info@staysocial.com.mx</a></div><div><h3>{t["soc"]}</h3><ul><li><a href="https://www.instagram.com/staysocialmx" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/staysocialmx" target="_blank" rel="noopener">Facebook</a></li></ul></div></div></div></section></main>
@@ -123,17 +131,8 @@ def project(k,l):
 <section class="res"><div class="f"><h2>{d["res"]}</h2>{r}<p class="note">{d["note"]}</p></div></section>
 <section class="nxt"><a class="f" href="{nk}{sf}.html"><span>{x["nx"]}</span><strong><b>{nk=="sequire" and "Sequire" or "EverBetterMe"}</b>{AR}</strong></a></section>
 {con}</main>{tail}<script>{js}</script><script src="{"demo-seq" if k=="sequire" else "demo-ebm"}.js"></script><i id="fin" hidden></i></body></html>"""
-import re,shutil
-def lista(p,l):
-    t=S[l]; x=X[l]; sf='' if l=='es' else '-en'; home='index.html' if l=='es' else 'en.html'; other=p+('-en' if l=='es' else '')+'.html'; h,sec=(x['lt'],'trabajo') if p=='recorridos' else (x['ld'],'digital')
-    s=page(l); js=open('site.js').read().split('// Solo en la portada')[0]+'}'; tit=re.sub('<[^>]+>','',h); con=s[s.index('<section class="contact"'):s.index('</main>')]
-    top=s[:s.index('<main id="main">')].replace(t['title'],tit.split('.')[0]+' | Stay Social').replace(t['desc'],tit).replace('href="#top"',f'href="{home}"').replace(f'href="{t["ohref"]}"',f'href="{other}"')
-    for i,_ in t['nav'][:4]: top=top.replace(f'href="#{i}"',f'href="{home}#{i}"')
-    tail=s[s.index('<footer>'):s.rindex('<script>')]; demos='<script src="demo-seq.js"></script><script src="demo-ebm.js"></script>' if p=='productos' else ''
-    return top+f'''<main id="main"><section class="lista"><div class="f"><a class="back" href="{home}#{sec}">{AR}{x["home"]}</a><h1>{h}</h1>{page.partes[p]}</div></section>{con}</main>{tail}<script>{js}</script>{demos}<i id="fin" hidden></i></body></html>'''
-for p in('recorridos','productos'):
-    for l,sf in(('es',''),('en','-en')): open(f'docs/{p}{sf}.html','w').write(lista(p,l))
-for f in('demo-seq.js','demo-ebm.js'): shutil.copy(f,'docs/'+f)
-open('docs/index.html','w').write(page('es')); open('docs/en.html','w').write(page('en'))
+import shutil
+for f in('demo-seq.js','demo-ebm.js'): shutil.copy(f,f'{SALIDA}/'+f)
+open(f'{SALIDA}/index.html','w').write(page('es')); open(f'{SALIDA}/en.html','w').write(page('en'))
 for k in P:
-    open(f'docs/{k}.html','w').write(project(k,'es')); open(f'docs/{k}-en.html','w').write(project(k,'en'))
+    open(f'{SALIDA}/{k}.html','w').write(project(k,'es')); open(f'{SALIDA}/{k}-en.html','w').write(project(k,'en'))

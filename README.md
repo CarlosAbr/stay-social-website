@@ -11,8 +11,6 @@ También puedes subir el contenido de `docs/` a cualquier otro hosting.
 | Página | Español | Inglés |
 | --- | --- | --- |
 | Inicio | `index.html` | `en.html` |
-| Todos los recorridos | `recorridos.html` | `recorridos-en.html` |
-| Todos los productos digitales | `productos.html` | `productos-en.html` |
 | Sequire | `sequire.html` | `sequire-en.html` |
 | EverBetterMe | `everbetterme.html` | `everbetterme-en.html` |
 
@@ -27,6 +25,7 @@ python3 build.py
 
 - `build.py`: textos de la portada y estructura de las páginas
   (la lista `PORTADA` define qué recorridos se ven en la portada)
+- `prueba.py`: proyectos ficticios para pruebas. `PRUEBA=1 SALIDA=prueba python3 build.py` genera una versión con ellos en `prueba/`, que no se sube
 - `projects.py`: textos de Sequire y EverBetterMe
 - `icons.py`: íconos animados
 - `site.css`, `project.css`, `demo.css`: estilos generales, de las páginas de proyecto y de los demos

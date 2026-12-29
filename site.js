@@ -12,6 +12,15 @@ const up=$(".subir"),place=()=>{up.classList.toggle("off",scrollY<innerHeight*.8
 addEventListener("scroll",place,{passive:true});addEventListener("resize",place);place();
 up.addEventListener("click",()=>{scrollTo({top:0});$(".logo").focus({preventScroll:true})});
 // Solo en la portada
+// Hoja inferior. Posiciones de scroll: 0 cerrada, 68% asomada, 100% fija arriba
+all("[data-hoja]").forEach(b=>{const h=document.getElementById(b.dataset.hoja),alto=()=>h.clientHeight;let t,ocupada=false;
+  const cerrar=()=>{if(ocupada)return;ocupada=true;h.classList.add("sale");setTimeout(()=>{h.close();h.classList.remove("sale","fija");ocupada=false},calm.matches?0:270)};
+  const medir=()=>h.classList.toggle("fija",h.scrollTop>=alto()-1);
+  b.addEventListener("click",()=>{document.documentElement.style.setProperty("--barra",innerWidth-document.documentElement.clientWidth+"px");h.showModal();h.scrollTop=alto()*.68;medir()});
+  h.querySelector(".cerrar").addEventListener("click",cerrar);h.addEventListener("click",e=>{if(e.target===h||e.target.className==="aire")cerrar()});
+  h.addEventListener("cancel",e=>{e.preventDefault();cerrar()});
+  h.addEventListener("scroll",()=>{medir();clearTimeout(t);if(h.scrollTop<alto()*.12){cerrar();return}
+    t=setTimeout(()=>{const y=h.scrollTop/alto();if(!h.open||ocupada)return;if(y<.45)cerrar();else if(y<.67)h.scrollTo({top:alto()*.68,behavior:calm.matches?"auto":"smooth"})},140)},{passive:true})});
 // Video: vista previa muda al entrar en pantalla; con sonido y controles al pedirlo
 const box=$(".promo"),vid=box.querySelector("video"),pz=box.querySelector(".pause");let held=calm.matches;
 const label=()=>{const off=vid.paused;pz.classList.toggle("off",off);pz.setAttribute("aria-label",off?pz.dataset.off:pz.dataset.on)};
