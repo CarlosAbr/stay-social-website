@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright
 from PIL import Image
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(s,*a):pass
-sv=http.server.ThreadingHTTPServer(('127.0.0.1',8126),functools.partial(H,directory='site')); threading.Thread(target=sv.serve_forever,daemon=True).start()
+sv=http.server.ThreadingHTTPServer(('127.0.0.1',8126),functools.partial(H,directory='docs')); threading.Thread(target=sv.serve_forever,daemon=True).start()
 # Congela la transición de llegada en varios momentos
 HOOK="""addEventListener('pagereveal',e=>{window.__vt=!!e.viewTransition;const v=e.viewTransition;if(!v)return;v.ready.then(()=>{window.__a=document.getAnimations().filter(a=>a.effect.pseudoElement?.startsWith('::view-transition'));__a.forEach(a=>a.pause());window.__n=[...new Set(__a.map(a=>a.effect.pseudoElement))].filter(x=>x.includes('group')).join()}).catch(x=>window.__n='ERR '+x)})"""
 with sync_playwright() as p:

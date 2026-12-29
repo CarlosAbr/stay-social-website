@@ -2,7 +2,7 @@ import threading,http.server,functools,sys
 from playwright.sync_api import sync_playwright
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(s,*a):pass
-sv=http.server.ThreadingHTTPServer(('127.0.0.1',8124),functools.partial(H,directory='site')); threading.Thread(target=sv.serve_forever,daemon=True).start()
+sv=http.server.ThreadingHTTPServer(('127.0.0.1',8124),functools.partial(H,directory='docs')); threading.Thread(target=sv.serve_forever,daemon=True).start()
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome')
     for f,w in(('sequire',1440),('sequire-en',390),('everbetterme',1440),('everbetterme-en',390),('index',1440),('index',390),('en',1000),('everbetterme',1000),('sequire',1000)):

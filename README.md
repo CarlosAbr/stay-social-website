@@ -4,7 +4,9 @@ Sitio estático en español e inglés, sin dependencias para publicarse.
 
 ## Publicar
 
-Sube el contenido de `site/` a cualquier hosting. La página principal es `site/index.html`.
+El sitio vive en `docs/`. En GitHub Pages: Settings > Pages > Deploy from a branch > `main` y `/docs`. Cada push a `main` lo actualiza.
+
+También puedes subir el contenido de `docs/` a cualquier otro hosting.
 
 | Página | Español | Inglés |
 | --- | --- | --- |
@@ -14,7 +16,7 @@ Sube el contenido de `site/` a cualquier hosting. La página principal es `site/
 
 ## Editar
 
-No edites los HTML de `site/`: se generan con `build.py`.
+No edites los HTML de `docs/`: se generan con `build.py`.
 
 ```bash
 pip install pillow
@@ -43,6 +45,6 @@ python3 tests/testvt.py
 
 ## Pendiente antes del lanzamiento
 
-- Cambiar `site/video/promo.mp4` y `site/video/promo-poster.webp`, que son de muestra
+- Cambiar `docs/video/promo.mp4` y `docs/video/promo-poster.webp`, que son de muestra
 - Confirmar el permiso para mostrar Sequire y EverBetterMe, y el crédito del equipo
 - Agregar los identificadores de Hotjar y Google Ads

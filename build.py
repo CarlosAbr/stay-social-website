@@ -1,20 +1,20 @@
 import glob,html,os,json
 from PIL import Image,ImageOps
 from icons import BIG,SM,TAP
-# Las fotos ya vienen procesadas en site/img. Los originales (carpeta originales/) solo hacen falta para regenerarlas
+# Las fotos ya vienen procesadas en docs/img. Los originales (carpeta originales/) solo hacen falta para regenerarlas
 def src(h): return glob.glob('originales/*'+h+'*')[0]
 def out(h,name,widths,box=None,q=78):
-    if os.path.exists(f'site/img/{name}-{widths[0]}.webp'): return
+    if os.path.exists(f'docs/img/{name}-{widths[0]}.webp'): return
     im=ImageOps.exif_transpose(Image.open(src(h))).convert('RGB')
     if box: im=im.crop(box)
     for w in widths:
         i=im.resize((w,round(im.height*w/im.width)),Image.LANCZOS) if w<im.width else im
-        i.save(f'site/img/{name}-{w}.webp',quality=q,method=6)
+        i.save(f'docs/img/{name}-{w}.webp',quality=q,method=6)
 out('601d08c3','torre',[700,1400]); out('cc692f4d','recamara',[700,1400])
 full=(0,40,1211,868)
 for h,n in dict(c9ba299e='jolla',**{'78608ec6':'metropol','9870a3b7':'moseua','fd8b0a0c':'canada','515bf06e':'agua','b098a286':'dm1','0cf29410':'dm2'}).items(): out(h,n,[600,1211],None,80)
 for n in('negro','blanco'):
-    im=Image.open(f'assets/img/logo-{n}.png'); im.resize((520,round(im.height*520/im.width)),Image.LANCZOS).save(f'site/img/logo-{n}.webp',lossless=True)
+    im=Image.open(f'assets/img/logo-{n}.png'); im.resize((520,round(im.height*520/im.width)),Image.LANCZOS).save(f'docs/img/logo-{n}.webp',lossless=True)
 LH=round(328*520/1844)
 SH=1159
 C='https://app.cloudpano.com/tours/'
@@ -120,7 +120,7 @@ def project(k,l):
 <section class="nxt"><a class="f" href="{nk}{sf}.html"><span>{x["nx"]}</span><strong><b>{nk=="sequire" and "Sequire" or "EverBetterMe"}</b>{AR}</strong></a></section>
 {con}</main>{tail}<script>{js}</script><script src="{"demo-seq" if k=="sequire" else "demo-ebm"}.js"></script><i id="fin" hidden></i></body></html>"""
 import shutil
-for f in('demo-seq.js','demo-ebm.js'): shutil.copy(f,'site/'+f)
-open('site/index.html','w').write(page('es')); open('site/en.html','w').write(page('en'))
+for f in('demo-seq.js','demo-ebm.js'): shutil.copy(f,'docs/'+f)
+open('docs/index.html','w').write(page('es')); open('docs/en.html','w').write(page('en'))
 for k in P:
-    open(f'site/{k}.html','w').write(project(k,'es')); open(f'site/{k}-en.html','w').write(project(k,'en'))
+    open(f'docs/{k}.html','w').write(project(k,'es')); open(f'docs/{k}-en.html','w').write(project(k,'en'))
