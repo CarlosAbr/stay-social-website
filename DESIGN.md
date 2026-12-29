@@ -64,7 +64,7 @@ Cada tarjeta de servicio muestra el servicio con una pieza visual: visor 360, en
 - Arrastrar solo con mouse; en pantallas táctiles se usan flechas.
 
 ## Iconos
-- `icons.py`: trazo redondo. Mosaico negro de 92 px para separar tipos de proyecto (recorridos 360°, productos digitales) e íconos de 24 px por giro (Airbnb, hotel, cabañas, departamento, plataforma, app).
+- `icons.py`: trazo redondo. Caja de 92 px sin fondo, con borde e ícono del color de la tinta, para separar tipos de proyecto (recorridos 360°, productos digitales) e íconos de 24 px por giro (Airbnb, hotel, cabañas, departamento, plataforma, app).
 - Animación en CSS, ciclos de 3 a 5 s; se apagan con `prefers-reduced-motion`.
 
 ## Transición entre páginas
