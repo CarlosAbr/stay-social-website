@@ -69,3 +69,6 @@ Cada tarjeta de servicio muestra el servicio con una pieza visual: visor 360, en
 
 ## Transición entre páginas
 - `trans.js` (en el head) nombra las piezas compartidas: título, panel y demo de la tarjeta pasan al encabezado del proyecto y regresan. 0.62 s. Sin soporte del navegador: entrada simple; con `prefers-reduced-motion`: ninguna.
+
+## Azul
+- `--azul` #0b66c6: solo para el botón de regresar dentro de los proyectos (borde y texto).
