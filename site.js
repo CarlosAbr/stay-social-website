@@ -7,6 +7,10 @@ addEventListener("keydown",e=>{if(e.key=="Escape")all("details.wa[open]").forEac
 // Barra fija en celular
 const bar=$(".bar"),seen=new Set,hide=new IntersectionObserver(x=>{x.forEach(i=>i.isIntersecting?seen.add(i.target):seen.delete(i.target));bar.classList.toggle("off",seen.size>0)});
 if(heroWa)hide.observe(heroWa);hide.observe($("#contacto"));
+// Volver arriba
+const up=$(".subir"),place=()=>{up.classList.toggle("off",scrollY<innerHeight*.8);up.classList.toggle("pie",$("footer").getBoundingClientRect().top<innerHeight-24)};
+addEventListener("scroll",place,{passive:true});addEventListener("resize",place);place();
+up.addEventListener("click",()=>{scrollTo({top:0});$(".logo").focus({preventScroll:true})});
 // Carrusel
 const row=$(".tours"),arrows=all(".ar button"),sync=()=>{arrows[0].disabled=row.scrollLeft<4;arrows[1].disabled=row.scrollLeft>row.scrollWidth-row.clientWidth-4};
 arrows.forEach(b=>b.addEventListener("click",()=>row.scrollBy({left:b.dataset.d*(row.firstElementChild.offsetWidth+16)*2,behavior:calm.matches?"auto":"smooth"})));
@@ -22,7 +26,7 @@ vid.addEventListener("ended",()=>{box.classList.remove("on");vid.controls=false;
 // Esfera 360: meridianos que giran, vistos en perspectiva
 const cv=$("#orb"),cx=cv.getContext("2d");let W,H,on=true,rot=.4,last=0;
 const draw=()=>{
-  const small=W<900,R=small?W*.62:Math.min(W*.42,H*.86),ox=small?W*.86:W*.5+Math.min(W*.5,632)*.86,oy=small?R*.42:H*.5,tilt=.5,ct=Math.cos(tilt),st=Math.sin(tilt),N=small?96:140,M=44;
+  const small=W<900,R=small?W*.62:Math.min(W*.47,H*.86),ox=small?W*.86:W*.5+Math.min(W*.5,632)*.86,oy=small?R*.42:H*.5,tilt=.5,ct=Math.cos(tilt),st=Math.sin(tilt),N=small?96:140,M=44;
   cx.clearRect(0,0,W,H);cx.lineWidth=1;
   for(let pass=0;pass<2;pass++){
     cx.strokeStyle=pass?"rgba(10,10,10,.6)":"rgba(10,10,10,.09)";cx.beginPath();
