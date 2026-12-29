@@ -1,5 +1,8 @@
 {
 const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s),calm=matchMedia("(prefers-reduced-motion:reduce)");
+// Modo claro u oscuro. El valor inicial se pone en el <head> para que no parpadee
+const raiz=document.documentElement,tema=$(".tema"),ver=()=>{const c=raiz.dataset.tema==="claro";tema.setAttribute("aria-label",c?tema.dataset.o:tema.dataset.c);$("meta[name=theme-color]").content=c?"#ffffff":"#0d0d0d"};ver();
+tema.addEventListener("click",()=>{raiz.dataset.tema=raiz.dataset.tema==="claro"?"oscuro":"claro";try{localStorage.setItem("tema",raiz.dataset.tema)}catch{}ver();dispatchEvent(new Event("tema"))});
 // Menús de WhatsApp
 const heroWa=$(".hero .wa");heroWa?.addEventListener("toggle",e=>e.target.open&&e.target.scrollIntoView({block:"nearest"}));
 addEventListener("click",e=>all("details.wa[open]").forEach(d=>d.contains(e.target)||(d.open=false)));

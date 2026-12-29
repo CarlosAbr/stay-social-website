@@ -72,3 +72,7 @@ Cada tarjeta de servicio muestra el servicio con una pieza visual: visor 360, en
 
 ## Azul
 - `--azul` #0b66c6: solo para el botón de regresar dentro de los proyectos (borde y texto).
+
+## Modos
+- Oscuro por defecto; `[data-tema=claro]` en `<html>` cambia a claro y se guarda en el navegador. Todos los colores del sitio salen de las variables al inicio de `site.css`.
+- `--negro` es la tinta (se invierte) e `--inv` el color encima de ella. Los demos de Sequire siguen el modo del sitio; las pantallas de EverBetterMe conservan sus colores.
