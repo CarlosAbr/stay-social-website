@@ -11,10 +11,7 @@ if(heroWa)hide.observe(heroWa);hide.observe($("#contacto"));
 const up=$(".subir"),place=()=>{up.classList.toggle("off",scrollY<innerHeight*.8);up.classList.toggle("pie",$("footer").getBoundingClientRect().top<innerHeight-24)};
 addEventListener("scroll",place,{passive:true});addEventListener("resize",place);place();
 up.addEventListener("click",()=>{scrollTo({top:0});$(".logo").focus({preventScroll:true})});
-// Carrusel
-const row=$(".tours"),arrows=all(".ar button"),sync=()=>{arrows[0].disabled=row.scrollLeft<4;arrows[1].disabled=row.scrollLeft>row.scrollWidth-row.clientWidth-4};
-arrows.forEach(b=>b.addEventListener("click",()=>row.scrollBy({left:b.dataset.d*(row.firstElementChild.offsetWidth+16)*2,behavior:calm.matches?"auto":"smooth"})));
-row.addEventListener("scroll",sync,{passive:true});addEventListener("resize",sync);sync();
+// Solo en la portada
 // Video: vista previa muda al entrar en pantalla; con sonido y controles al pedirlo
 const box=$(".promo"),vid=box.querySelector("video"),pz=box.querySelector(".pause");let held=calm.matches;
 const label=()=>{const off=vid.paused;pz.classList.toggle("off",off);pz.setAttribute("aria-label",off?pz.dataset.off:pz.dataset.on)};

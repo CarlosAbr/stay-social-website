@@ -11,6 +11,8 @@ También puedes subir el contenido de `docs/` a cualquier otro hosting.
 | Página | Español | Inglés |
 | --- | --- | --- |
 | Inicio | `index.html` | `en.html` |
+| Todos los recorridos | `recorridos.html` | `recorridos-en.html` |
+| Todos los productos digitales | `productos.html` | `productos-en.html` |
 | Sequire | `sequire.html` | `sequire-en.html` |
 | EverBetterMe | `everbetterme.html` | `everbetterme-en.html` |
 
@@ -24,10 +26,11 @@ python3 build.py
 ```
 
 - `build.py`: textos de la portada y estructura de las páginas
+  (la lista `PORTADA` define qué recorridos se ven en la portada)
 - `projects.py`: textos de Sequire y EverBetterMe
 - `icons.py`: íconos animados
 - `site.css`, `project.css`, `demo.css`: estilos generales, de las páginas de proyecto y de los demos
-- `site.js`, `trans.js`: menús, carrusel y video; transición entre páginas
+- `site.js`, `trans.js`: menús y video; transición entre páginas
 - `demo-seq.js`, `demo-ebm.js`: demos interactivos
 - `DESIGN.md`, `PRODUCT.md`: sistema de diseño y contexto
 
