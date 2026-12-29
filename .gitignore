@@ -1,0 +1,5 @@
+__pycache__/
+*.zip
+capturas/
+originales/
+.DS_Store
