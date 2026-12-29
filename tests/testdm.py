@@ -5,7 +5,7 @@ class H(http.server.SimpleHTTPRequestHandler):
 sv=http.server.ThreadingHTTPServer(('127.0.0.1',8124),functools.partial(H,directory='docs')); threading.Thread(target=sv.serve_forever,daemon=True).start()
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome')
-    for f,w in(('sequire',1440),('sequire-en',390),('everbetterme',1440),('everbetterme-en',390),('index',1440),('index',390),('en',1000),('everbetterme',1000),('sequire',1000)):
+    for f,w in(('sequire',1440),('sequire-en',390),('everbetterme',1440),('everbetterme-en',390),('everbetterme',1000),('sequire',1000)):
         g=b.new_page(viewport={'width':w,'height':900}); er=[]
         g.on('pageerror',lambda e:er.append(str(e))); g.on('response',lambda r:r.status>=400 and er.append(r.url))
         g.goto(f'http://127.0.0.1:8124/{f}.html'); H_=g.evaluate('document.body.scrollHeight')

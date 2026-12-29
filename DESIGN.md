@@ -59,7 +59,7 @@ Cada tarjeta de servicio muestra el servicio con una pieza visual: visor 360, en
 - Todo movimiento se apaga con movimiento reducido.
 
 ## Demos interactivos y páginas de proyecto
-- `demo-seq.js` y `demo-ebm.js` montan cada demo en `[data-dm]`; `demo.css` guarda sus estilos. Los colores de producto viven solo dentro de `.dm`. En la portada los demos van en grises y toman color al pasar el cursor.
+- `demo-seq.js` y `demo-ebm.js` montan cada demo en `[data-dm]`; `demo.css` guarda sus estilos. Los colores de producto viven solo dentro de `.dm`. En la portada no hay demos: cada tarjeta lleva el logo de la empresa (`assets/logos/`).
 - Controles fuera del producto (selectores, botones, interruptores): negro y gris del sitio. Cada demo lleva una indicación con el ícono de toque.
 - Arrastrar solo con mouse; en pantallas táctiles se usan flechas.
 
